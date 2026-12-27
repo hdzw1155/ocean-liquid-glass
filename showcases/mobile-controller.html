@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>旗舰手机主控 · Ocean Liquid Glass</title>
+  <link rel="stylesheet" href="../design-system/tokens.css" />
+  <link rel="stylesheet" href="./mobile-controller.css" />
+</head>
+<body data-theme="light" data-preset="crystal">
+  <svg id="wearears-svg-defs" aria-hidden="true">
+    <defs id="wearears-filter-defs"></defs>
+  </svg>
+
+  <main class="stage-shell">
+    <header class="stage-bar" aria-label="主题、外观与状态演示控制栏">
+      <div class="stage-left">
+        <a class="lg-back-pill stage-back-link" href="../index.html" aria-label="返回 Ocean Liquid Glass 总览">
+          <svg class="svg-ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+          <span class="stage-back-full">返回展厅总览</span>
+          <span class="stage-back-short">总览</span>
+        </a>
+        <div class="stage-brand">
+          <span class="stage-brand-gem" aria-hidden="true"></span>
+          <span id="stage-brand-label">WearEars·偏光晶体折射</span>
+        </div>
+      </div>
+
+      <div class="stage-controls">
+        <div class="stage-seg" role="group" aria-label="切换材质主题">
+          <button type="button" class="stage-btn is-active" data-set-preset="crystal">偏光</button>
+          <button type="button" class="stage-btn" data-set-preset="soundwave">声浪</button>
+          <button type="button" class="stage-btn" data-set-preset="deepsea">蔚蓝</button>
+          <button type="button" class="stage-btn" data-set-preset="lens">透镜</button>
+        </div>
+
+        <div class="stage-seg stage-single-theme" role="group" aria-label="切换外观模式">
+          <button type="button" class="stage-btn is-active" data-set-appearance="light">浅海</button>
+          <button type="button" class="stage-btn" data-set-appearance="dark">深海</button>
+          <button type="button" class="stage-btn" data-set-appearance="dive">下潜</button>
+        </div>
+
+        <button type="button" class="stage-btn is-pill" id="btn-state-bar" aria-expanded="false" aria-controls="state-demo-tray">状态演示</button>
+        <button type="button" class="stage-btn is-pill" id="btn-sim-gyro" aria-pressed="false">模拟陀螺仪</button>
+        <button type="button" class="stage-btn is-pill" id="btn-replay-bubbles">重播入场</button>
+        <button type="button" class="stage-btn is-pill" id="btn-reduce-motion" aria-pressed="false">减弱动态</button>
+        <button type="button" class="stage-btn is-pill" id="btn-reduce-alpha" aria-pressed="false">减少透明</button>
+      </div>
+    </header>
+
+    <section class="stage-grid" aria-label="旗舰手机端液态玻璃双屏预览">
+      <div class="phone-frame" data-slot="primary" data-theme="light"></div>
+      <div class="phone-frame" data-slot="secondary" data-theme="dark"></div>
+    </section>
+
+    <aside class="state-demo-tray" id="state-demo-tray" aria-label="七态实测演示条" aria-hidden="true">
+      <div class="state-demo-head">
+        <span class="state-demo-title">七态实时演示</span>
+        <span class="state-demo-current" id="state-demo-current">当前：正常连接</span>
+        <button type="button" class="state-demo-close" id="btn-close-state-bar" aria-label="收起状态演示条">
+          <svg class="svg-ic" style="width:14px;height:14px" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="state-demo-list" role="group" aria-label="一键切换七种状态">
+        <button type="button" class="state-chip is-active" data-demo-state="normal">正常</button>
+        <button type="button" class="state-chip" data-demo-state="loading">加载骨架</button>
+        <button type="button" class="state-chip" data-demo-state="unknown">未知电量—</button>
+        <button type="button" class="state-chip" data-demo-state="low">低电量</button>
+        <button type="button" class="state-chip" data-demo-state="offline">离线重连</button>
+        <button type="button" class="state-chip" data-demo-state="find-confirm">查找确认弹窗</button>
+        <button type="button" class="state-chip" data-demo-state="vol-locked">音量锁定</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../design-system/backdrop.js"></script>
+  <script src="../design-system/bubbles.js"></script>
+  <script src="../design-system/optical-prism-light.js"></script>
+  <script src="../design-system/soundwave.js"></script>
+  <script src="../design-system/glass-engine.js"></script>
+  <script src="../design-system/light-sensor.js"></script>
+  <script src="./mobile-controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>组件与七态实验室 · Ocean Liquid Glass</title>
+  <link rel="stylesheet" href="../design-system/tokens.css" />
+  <link rel="stylesheet" href="lab-style.css" />
+</head>
+<body data-theme="light" data-preset="crystal" data-tier="flagship">
+  <svg id="wearears-svg-defs" aria-hidden="true"><defs id="wearears-filter-defs"></defs></svg>
+
+  <div class="lab-bg-stage" aria-hidden="true">
+    <canvas class="bg-canvas" id="lab-bg-canvas"></canvas>
+  </div>
+
+  <div class="lab-shell" id="lab-scroll">
+    <!-- 顶栏：返回总览 + 全局材质/外观/无障碍开关 -->
+    <header class="glass glass-pill lab-topbar" aria-label="实验室控制栏">
+      <div class="lab-topbar-left">
+        <a class="lg-back-pill" href="../index.html">
+          <svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>返回总览</span>
+        </a>
+        <div class="lab-title-group">
+          <span class="lab-title-main">组件与七态实验室</span>
+          <span class="lab-title-sub">十五章规范活体实测</span>
+        </div>
+      </div>
+
+      <div class="lab-controls">
+        <div class="lg-seg-well lab-preset-seg" style="--seg-count:4" role="radiogroup" aria-label="全局四材质">
+          <div class="lg-seg-lens" id="lab-preset-lens" aria-hidden="true"></div>
+          <button type="button" class="lg-seg-btn is-active" role="radio" aria-checked="true" data-preset="crystal">偏光</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="soundwave">声浪</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="deepsea">蔚蓝</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="lens">透镜</button>
+        </div>
+
+        <div class="lg-seg-well lab-theme-seg" style="--seg-count:2" role="radiogroup" aria-label="浅海深海外观">
+          <div class="lg-seg-lens" id="lab-theme-lens" aria-hidden="true"></div>
+          <button type="button" class="lg-seg-btn is-active" role="radio" aria-checked="true" data-theme="light">浅海</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-theme="dark">深海</button>
+        </div>
+
+        <div class="lab-toggles" role="group" aria-label="光角与无障碍开关">
+          <button type="button" class="lab-chip-btn" id="lab-btn-gyro" aria-pressed="false">模拟陀螺仪</button>
+          <button type="button" class="lab-chip-btn" id="lab-btn-motion" aria-pressed="false">减弱动态</button>
+          <button type="button" class="lab-chip-btn" id="lab-btn-alpha" aria-pressed="false">减少透明</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="lab-main">
+      <!-- 实验一：纯水晶 vs 厚壁磨砂凸透镜折射对照环 -->
+      <section class="lab-section lab-stage-shell" id="lab-optics" aria-labelledby="sec-optics-title">
+        <div class="lab-sec-head">
+          <div>
+            <span class="lab-sec-tag">实验一 · 第三章光学材质</span>
+            <h1 class="lab-sec-title" id="sec-optics-title">纯水晶与厚壁磨砂凸透镜折射对照环</h1>
+          </div>
+          <div class="lab-inline-tools">
+            <label class="lab-range-label" for="lab-target-shift">
+              <span>靶环位移</span>
+              <input type="range" id="lab-target-shift" min="-56" max="56" value="0" aria-label="调整校准圆环横向位移" />
+            </label>
+            <button type="button" class="lab-chip-btn is-active" id="lab-btn-grid" aria-pressed="true">校准网格</button>
+          </div>
+        </div>
+
+        <div class="optics-compare-grid">
+          <!-- 左：纯水晶对比窗 -->
+          <div class="optics-stage lg-scope" id="optics-stage-crystal" data-theme="light" data-preset="crystal">
+            <canvas class="optics-target-canvas" id="canvas-target-crystal" aria-hidden="true"></canvas>
+            <div class="glass glass-card optics-pane" id="pane-crystal">
+              <div class="optics-pane-head">
+                <strong>纯水晶玻璃</strong>
+                <span class="optics-probe tabular-nums" id="probe-crystal">filter 1:1</span>
+              </div>
+              <p class="optics-pane-note">边缘SDF法向折射配RGB三通道Alpha守恒，中心零畸变，底层模糊2.2px保留背景形体。</p>
+              <div class="optics-specs">
+                <span>blur 2.2px</span>
+                <span>Alpha=1守恒</span>
+                <span>边沿色散</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右：厚壁磨砂凸透镜对比窗 -->
+          <div class="optics-stage lg-scope" id="optics-stage-lens" data-theme="light" data-preset="lens">
+            <canvas class="optics-target-canvas" id="canvas-target-lens" aria-hidden="true"></canvas>
+            <div class="glass glass-card optics-pane" id="pane-lens">
+              <div class="optics-pane-head">
+                <strong>厚壁磨砂凸透镜</strong>
+                <span class="optics-probe tabular-nums" id="probe-lens">filter 1:1</span>
+              </div>
+              <p class="optics-pane-note">球面凸镜径向放大叠加2.6px菲涅尔微槽，纯白无瑕二氧化硅微粒与4mm阶梯厚底影。</p>
+              <div class="optics-specs">
+                <span>blur 14.0px</span>
+                <span>浅海槽0.014</span>
+                <span>纯白微粒</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 实验二：0.00px左沿零缝水滴滑块 + 防发灰分段胶囊 -->
+      <section class="glass glass-card lab-section" id="lab-controls" aria-labelledby="sec-controls-title">
+        <div class="lab-sec-head">
+          <div>
+            <span class="lab-sec-tag">实验二 · 第六章精细控件</span>
+            <h2 class="lab-sec-title" id="sec-controls-title">0.00px左沿零缝水滴滑块与防发灰分段胶囊</h2>
+          </div>
+          <span class="lab-status-pill is-ok tabular-nums" id="slider-gap-badge">左沿间隙 0.00px</span>
+        </div>
+
+        <div class="controls-lab-grid">
+          <!-- 左：零缝水滴滑块实测 -->
+          <div class="lab-subpanel">
+            <div class="lab-subhead">
+              <strong>液态水滴音量滑块</strong>
+              <span class="tabular-nums lab-val-highlight" id="lab-vol-val">72%</span>
+            </div>
+
+            <div class="vol-control-row">
+              <div class="lg-vol-slider" id="lab-vol-slider" role="slider" tabindex="0" aria-label="实测水滴音量滑块" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" style="--ratio:0.72">
+                <div class="lg-vol-track" id="lab-vol-track">
+                  <div class="lg-vol-fill" id="lab-vol-fill"></div>
+                </div>
+                <div class="lg-vol-droplet" id="lab-vol-droplet"></div>
+              </div>
+              <button type="button" class="lab-icon-btn" id="lab-vol-lock" aria-pressed="false" aria-label="切换音量防误触锁">
+                <svg class="svg-ic" id="lab-lock-ic" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.6-1.6"/></svg>
+              </button>
+            </div>
+
+            <div class="vol-presets" role="group" aria-label="快捷音量校准点">
+              <button type="button" class="lab-mini-btn" data-vol="0">0%</button>
+              <button type="button" class="lab-mini-btn" data-vol="25">25%</button>
+              <button type="button" class="lab-mini-btn" data-vol="50">50%</button>
+              <button type="button" class="lab-mini-btn is-active" data-vol="72">72%</button>
+              <button type="button" class="lab-mini-btn" data-vol="100">100%</button>
+            </div>
+
+            <div class="probe-readout-row tabular-nums" id="slider-metrics">
+              <span>进度条右缘：<b id="m-fill-r">0.00</b>px</span>
+              <span>水滴左缘：<b id="m-drop-l">0.00</b>px</span>
+              <span>像素差：<b id="m-gap">0.00</b>px</span>
+            </div>
+          </div>
+
+          <!-- 右：Skia防发灰分段胶囊 -->
+          <div class="lab-subpanel">
+            <div class="lab-subhead">
+              <strong>滑动胶囊分段控件</strong>
+              <span class="lab-mode-chip" id="seg-filter-state">静息 · 纯CSS防发灰</span>
+            </div>
+
+            <div class="lg-seg-well lab-demo-seg" style="--seg-count:3" role="radiogroup" aria-label="示例聆听模式">
+              <div class="lg-seg-lens" id="lab-demo-lens" aria-hidden="true"></div>
+              <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-demo-mode="0">关闭</button>
+              <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-demo-mode="1">通透</button>
+              <button type="button" class="lg-seg-btn is-active" role="radio" aria-checked="true" data-demo-mode="2">降噪</button>
+            </div>
+
+            <div class="lab-switch-row">
+              <div>
+                <strong>入耳自动检测</strong>
+                <span class="lab-row-sub">整行控件具备明确语义与44px热区</span>
+              </div>
+              <input type="checkbox" switch class="ios-switch" id="lab-in-ear" checked aria-label="入耳自动检测" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 实验三：七态完备性交互切换器 -->
+      <section class="glass glass-card lab-section" id="lab-states" aria-labelledby="sec-states-title">
+        <div class="lab-sec-head">
+          <div>
+            <span class="lab-sec-tag">实验三 · 第十三章状态完备性</span>
+            <h2 class="lab-sec-title" id="sec-states-title">真实设备七态切换器</h2>
+          </div>
+          <span class="lab-mode-chip" id="state-active-label">当前：稳态</span>
+        </div>
+
+        <div class="state-tabs" role="tablist" aria-label="选择设备状态">
+          <button type="button" class="lab-chip-btn is-active" role="tab" aria-selected="true" data-state="normal">1.稳态</button>
+          <button type="button" class="lab-chip-btn" role="tab" aria-selected="false" data-state="loading">2.骨架加载</button>
+          <button type="button" class="lab-chip-btn" role="tab" aria-selected="false" data-state="empty">3.空白态</button>
+          <button type="button" class="lab-chip-btn" role="tab" aria-selected="false" data-state="unknown">4.未知“—”</button>
+          <button type="button" class="lab-chip-btn" role="tab" aria-selected="false" data-state="offline">5.离线重连</button>
+          <button type="button" class="lab-chip-btn" role="tab" aria-selected="false" data-state="permission">6.权限失败</button>
+          <button type="button" class="lab-chip-btn" role="tab" aria-selected="false" data-state="danger">7.安全确认</button>
+        </div>
+
+        <div class="state-stage" id="state-stage" aria-live="polite"></div>
+      </section>
+
+      <!-- 实验四：三档设备降级对照 -->
+      <section class="lab-section lab-stage-shell" id="lab-tiers" aria-labelledby="sec-tiers-title">
+        <div class="lab-sec-head">
+          <div>
+            <span class="lab-sec-tag">实验四 · 第十二章功耗与降级</span>
+            <h2 class="lab-sec-title" id="sec-tiers-title">三档设备性能降级实时对照</h2>
+          </div>
+          <div class="tier-global-switch" role="group" aria-label="整页应用设备档位">
+            <button type="button" class="lab-mini-btn is-active" data-page-tier="flagship">整页旗舰</button>
+            <button type="button" class="lab-mini-btn" data-page-tier="standard">整页轻量</button>
+            <button type="button" class="lab-mini-btn" data-page-tier="legacy">整页老机纯底</button>
+          </div>
+        </div>
+
+        <div class="tier-compare-backdrop">
+          <div class="tier-orb tier-orb-1" aria-hidden="true"></div>
+          <div class="tier-orb tier-orb-2" aria-hidden="true"></div>
+          <div class="tier-orb tier-orb-3" aria-hidden="true"></div>
+
+          <div class="tier-grid">
+            <article class="lg-scope tier-host" data-theme="light" data-preset="crystal" data-tier="flagship">
+              <div class="glass glass-tile tier-card" id="tier-card-flagship">
+                <div class="tier-head">
+                  <strong>旗舰全效</strong>
+                  <span class="tier-badge">flagship</span>
+                </div>
+                <p>1:1 SVG边缘折射、0.5×离屏体积光与60fps物理气泡，边缘棱光随手腕倾角流转。</p>
+                <div class="tier-spec-bar">
+                  <span>SVG折射</span>
+                  <span>60fps</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="lg-scope tier-host" data-theme="light" data-preset="crystal" data-tier="standard">
+              <div class="glass glass-tile tier-card">
+                <div class="tier-head">
+                  <strong>常规轻量</strong>
+                  <span class="tier-badge">standard</span>
+                </div>
+                <p>关闭SVG置换图，保留纯CSS 10px轻模糊与多层高光，熄屏失焦后毫秒级冻结停绘。</p>
+                <div class="tier-spec-bar">
+                  <span>CSS模糊</span>
+                  <span>24-30fps</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="lg-scope tier-host" data-theme="light" data-preset="crystal" data-tier="legacy">
+              <div class="glass glass-tile tier-card">
+                <div class="tier-head">
+                  <strong>老机纯色描边</strong>
+                  <span class="tier-badge">legacy</span>
+                </div>
+                <p>彻底关闭backdrop-filter，采用94%高不透明纯色底配1px斜向高光描边，文字100%实色。</p>
+                <div class="tier-spec-bar">
+                  <span>零模糊</span>
+                  <span>纯色高对比</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 实验五：200%大字与320px窄屏一键压力测试 -->
+      <section class="glass glass-card lab-section" id="lab-stress" aria-labelledby="sec-stress-title">
+        <div class="lab-sec-head">
+          <div>
+            <span class="lab-sec-tag">实验五 · 第十四章弹性排版</span>
+            <h2 class="lab-sec-title" id="sec-stress-title">200%大字与320px极限窄屏压测</h2>
+          </div>
+          <span class="lab-status-pill is-ok tabular-nums" id="stress-overflow-badge">水平溢出 0px</span>
+        </div>
+
+        <div class="stress-toolbar" role="group" aria-label="选择压测档位">
+          <button type="button" class="lab-chip-btn is-active" data-stress="390-100">390px · 100%标准</button>
+          <button type="button" class="lab-chip-btn" data-stress="320-100">320px · 极限窄屏</button>
+          <button type="button" class="lab-chip-btn" data-stress="390-200">390px · 200%大字</button>
+          <button type="button" class="lab-chip-btn" data-stress="320-200">320px · 200%双压</button>
+        </div>
+
+        <div class="stress-viewport-wrap">
+          <div class="stress-frame" id="stress-frame" data-stress-mode="390-100">
+            <div class="stress-card">
+              <div class="stress-head">
+                <span class="stress-dot" aria-hidden="true"></span>
+                <strong class="stress-device-name" title="QCY MeloBuds Pro (ANC-V2.4.8 Firmware)">QCY MeloBuds Pro (ANC-V2.4.8 Firmware)</strong>
+              </div>
+              <div class="stress-batt-grid">
+                <div class="stress-batt-cell">
+                  <span class="stress-lbl">左耳</span>
+                  <strong class="tabular-nums">86%</strong>
+                </div>
+                <div class="stress-batt-cell">
+                  <span class="stress-lbl">右耳</span>
+                  <strong class="tabular-nums">92%</strong>
+                </div>
+                <div class="stress-batt-cell">
+                  <span class="stress-lbl">充电盒</span>
+                  <strong class="tabular-nums">64%</strong>
+                </div>
+              </div>
+              <div class="stress-actions">
+                <button type="button" class="stress-btn is-primary">降噪开启</button>
+                <button type="button" class="stress-btn">通透</button>
+                <button type="button" class="stress-btn">关闭</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 安全确认模态弹窗（查找耳机防入耳震伤确认） -->
+  <div class="lab-modal-scrim" id="lab-safety-modal" role="dialog" aria-modal="true" aria-labelledby="safety-modal-title" hidden>
+    <div class="glass glass-card lab-modal-card">
+      <div class="modal-warn-ic" aria-hidden="true">
+        <svg class="svg-ic" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      </div>
+      <h3 id="safety-modal-title">确认播放高分贝寻机提示音？</h3>
+      <p class="modal-desc">请先确认两只耳机均未佩戴在耳道内，避免高音量蜂鸣损伤听力。</p>
+      <div class="modal-actions">
+        <button type="button" class="lab-chip-btn" id="modal-cancel">取消</button>
+        <button type="button" class="lab-danger-btn" id="modal-confirm">确认播放提示音</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-toast" id="lab-toast" role="status" aria-live="polite"></div>
+
+  <script src="../design-system/backdrop.js"></script>
+  <script src="../design-system/bubbles.js"></script>
+  <script src="../design-system/optical-prism-light.js"></script>
+  <script src="../design-system/soundwave.js"></script>
+  <script src="../design-system/glass-engine.js"></script>
+  <script src="../design-system/light-sensor.js"></script>
+  <script src="lab-app.js"></script>
+</body>
+</html>

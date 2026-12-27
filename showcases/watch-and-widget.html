@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>圆表与2×2微件 · Ocean Liquid Glass</title>
+  <link rel="stylesheet" href="../design-system/tokens.css" />
+  <link rel="stylesheet" href="watch-style.css" />
+</head>
+<body data-theme="dark" data-preset="lens" data-tier="flagship">
+  <svg id="wearears-svg-defs" aria-hidden="true"><defs id="wearears-filter-defs"></defs></svg>
+
+  <div class="watch-page-shell">
+    <!-- 顶栏：低调返回总览 + 全局四材质×浅海深海 + 腕动/几何线/降级控制 -->
+    <header class="glass glass-pill watch-topbar" aria-label="圆表与微件控制栏">
+      <div class="watch-topbar-left">
+        <a class="lg-back-pill" href="../index.html">
+          <svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>返回总览</span>
+        </a>
+        <div class="watch-brand-group">
+          <span class="watch-brand-title" id="watch-brand-label">圆表与2×2微件 · 透镜</span>
+        </div>
+      </div>
+
+      <div class="watch-controls">
+        <div class="lg-seg-well watch-preset-seg" style="--seg-count:4" role="radiogroup" aria-label="四材质主题">
+          <div class="lg-seg-lens" id="w-preset-lens" aria-hidden="true"></div>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="crystal">偏光</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="soundwave">声浪</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="deepsea">蔚蓝</button>
+          <button type="button" class="lg-seg-btn is-active" role="radio" aria-checked="true" data-preset="lens">透镜</button>
+        </div>
+
+        <div class="lg-seg-well watch-theme-seg" style="--seg-count:2" role="radiogroup" aria-label="浅海深海">
+          <div class="lg-seg-lens" id="w-theme-lens" aria-hidden="true"></div>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-theme="light">浅海</button>
+          <button type="button" class="lg-seg-btn is-active" role="radio" aria-checked="true" data-theme="dark">深海</button>
+        </div>
+
+        <div class="watch-toggles" role="group" aria-label="状态与无障碍开关">
+          <button type="button" class="w-chip-btn" id="w-btn-conn" aria-pressed="false">切未连接态</button>
+          <button type="button" class="w-chip-btn" id="w-btn-guides" aria-pressed="false">几何辅助线</button>
+          <button type="button" class="w-chip-btn" id="w-btn-gyro" aria-pressed="false">模拟陀螺仪</button>
+          <button type="button" class="w-chip-btn" id="w-btn-motion" aria-pressed="false">减弱动态</button>
+          <button type="button" class="w-chip-btn" id="w-btn-alpha" aria-pressed="false">减少透明</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="watch-main">
+      <!-- 上半区：Wear OS圆表三联实景 + 表冠物理流光联动 -->
+      <section class="watch-section" aria-labelledby="sec-watch-title">
+        <div class="watch-sec-head">
+          <div>
+            <span class="watch-sec-tag">Wear OS · 第十一章圆表硬约束</span>
+            <h1 class="watch-sec-title" id="sec-watch-title">圆表液态玻璃核心界面与表冠联动</h1>
+          </div>
+          <div class="crown-bar">
+            <label class="crown-control" for="crown-range">
+              <span>模拟表冠滚动</span>
+              <input type="range" id="crown-range" min="0" max="100" value="0" aria-label="模拟旋转表冠滚动主控圆表" />
+            </label>
+            <span class="crown-readout tabular-nums" id="crown-angle-out">光角 135°</span>
+          </div>
+        </div>
+
+        <div class="watch-grid">
+          <!-- 圆表1：主控页（16%安全区 + 弦长约束 + 赤道黄金降噪胶囊 + 表冠滚动联动） -->
+          <article class="watch-unit">
+            <span class="watch-badge">① 主控圆表 · 赤道黄金降噪与表冠联动</span>
+            <div class="watch-case">
+              <div class="watch-bezel" id="bezel-main" data-view="main"></div>
+              <button type="button" class="watch-crown-btn" id="hw-crown-btn" aria-label="旋按表冠向下滚动"></button>
+            </div>
+            <p class="watch-cap">上下各留16%圆弧安全区，控件宽度遵守2×sqrt(r²-d²)弦长约束，滚轮或表冠同步偏移玻璃光角。</p>
+          </article>
+
+          <!-- 圆表2：Wear OS 磁贴（省电静态层 + 3点等待态） -->
+          <article class="watch-unit">
+            <span class="watch-badge">② 表端磁贴 · 零模糊省电与3点等待态</span>
+            <div class="watch-case">
+              <div class="watch-bezel" id="bezel-tile" data-view="tile"></div>
+            </div>
+            <p class="watch-cap">一滑即控固定构图，关闭实时模糊降低耗电，点按降噪档位即刻进入3点等待态并等待设备回执。</p>
+          </article>
+
+          <!-- 圆表3：设置页（浅海/深海 + 四材质 + 保留老四套） -->
+          <article class="watch-unit">
+            <span class="watch-badge">③ 表端设置 · 外观材质与经典风格</span>
+            <div class="watch-case">
+              <div class="watch-bezel" id="bezel-settings" data-view="settings"></div>
+            </div>
+            <p class="watch-cap">浅海/深海与偏光/声浪/蔚蓝/透镜实时联动全页，完整保留至上、极简、经典、液位四套老皮肤。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 下半区：安卓2×2液态玻璃桌面微件（AppWidget） -->
+      <section class="glass glass-card widget-section" aria-labelledby="sec-widget-title">
+        <div class="watch-sec-head">
+          <div>
+            <span class="watch-sec-tag">Android AppWidget · 防空圈高密度分格</span>
+            <h2 class="watch-sec-title" id="sec-widget-title">安卓2×2液态玻璃桌面微件</h2>
+          </div>
+          <div class="widget-tools" role="group" aria-label="微件交互演示">
+            <button type="button" class="w-chip-btn is-active" data-slot4="case">右下：充电盒</button>
+            <button type="button" class="w-chip-btn" data-slot4="phone">右下：手机电量</button>
+            <button type="button" class="w-chip-btn" data-slot4="refresh">右下：一键刷新</button>
+            <button type="button" class="w-chip-btn" id="btn-sim-timeout">模拟超时回退</button>
+          </div>
+        </div>
+
+        <div class="widget-layout">
+          <div class="phone-wallpaper" aria-label="安卓2×2微件桌面壁纸预览">
+            <div class="widget-2x2" id="widget-2x2" role="region" aria-label="WearEars 2×2 桌面微件">
+              <!-- 左上：手表电量 -->
+              <button type="button" class="wslot" id="slot-watch" data-toast="手表电量84%（蓝牙标准电池服务0x180F）">
+                <div class="wslot-ring-wrap">
+                  <svg class="wslot-ring-svg" viewBox="0 0 66 66" id="svg-ring-watch"></svg>
+                  <svg class="wslot-center-ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6.5" y="6.5" width="11" height="11" rx="3.2"/>
+                    <path d="M9 6.5V3.5h6v3M9 17.5v3h6v-3"/>
+                  </svg>
+                </div>
+                <span class="wslot-val tabular-nums" id="wslot-watch-val">84%</span>
+                <span class="wslot-sub">手表</span>
+              </button>
+
+              <!-- 右上：耳机电量 -->
+              <button type="button" class="wslot" id="slot-buds" data-toast="左耳86% · 右耳92%（点击刷新）">
+                <div class="wslot-ring-wrap">
+                  <svg class="wslot-ring-svg" viewBox="0 0 66 66" id="svg-ring-buds"></svg>
+                  <svg class="wslot-center-ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.5 9.5a2.5 2.5 0 1 1 3 2.45V18a1.2 1.2 0 0 1-2.4 0v-6.1A2.5 2.5 0 0 1 6.5 9.5Z"/>
+                    <path d="M17.5 9.5a2.5 2.5 0 1 0-3 2.45V18a1.2 1.2 0 0 0 2.4 0v-6.1a2.5 2.5 0 0 0 .6-2.4Z"/>
+                  </svg>
+                </div>
+                <span class="wslot-val tabular-nums" id="wslot-buds-val">86%</span>
+                <span class="wslot-sub" id="wslot-buds-sub">左86·右92</span>
+              </button>
+
+              <!-- 左下：一键循环切档（带3点等待态与超时回退） -->
+              <button type="button" class="wslot" id="slot-mode-cycle" aria-label="循环切换聆听模式">
+                <div class="wslot-action-disc" id="widget-mode-disc">
+                  <svg class="wslot-center-ic" id="widget-mode-ic" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 12v0M8 8v8M12 5v14M16 8v8M20 12v0"/>
+                  </svg>
+                  <span class="lg-dots wslot-pending-dots" id="widget-pending-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                </div>
+                <span class="wslot-val" id="widget-mode-val">降噪</span>
+                <span class="wslot-sub" id="widget-mode-sub">点按切换</span>
+              </button>
+
+              <!-- 右下：自适应第四槽（消灭空圈） -->
+              <button type="button" class="wslot" id="slot-fourth">
+                <div class="wslot-ring-wrap" id="slot4-visual"></div>
+                <span class="wslot-val tabular-nums" id="slot4-val">64% ⚡</span>
+                <span class="wslot-sub" id="slot4-sub">充电盒</span>
+              </button>
+            </div>
+            <span class="widget-caption">WearEars</span>
+          </div>
+
+          <div class="widget-specs">
+            <div class="w-spec-item">
+              <strong>四象限消灭空圈</strong>
+              <p>左上表电、右上耳电、左下循环切档、右下自适应充电盒/手机电量/一键刷新，每象限独立热区大于48×48dp。</p>
+            </div>
+            <div class="w-spec-item">
+              <strong>3点等待与超时回退</strong>
+              <p>点按切档立即显示3点等待态，经短连接下发并在1秒内释放蓝牙资源；超时无回执自动回滚至真实原档。</p>
+            </div>
+            <div class="w-spec-item">
+              <strong>零后台常驻省电</strong>
+              <p>手表与微件均按原生AppWidget/Tile静态绘制，禁止开启常驻前台服务或后台高频轮询，熄屏即停绘。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="w-page-toast" id="w-page-toast" role="status" aria-live="polite"></div>
+
+  <script src="../design-system/backdrop.js"></script>
+  <script src="../design-system/bubbles.js"></script>
+  <script src="../design-system/optical-prism-light.js"></script>
+  <script src="../design-system/soundwave.js"></script>
+  <script src="../design-system/glass-engine.js"></script>
+  <script src="../design-system/light-sensor.js"></script>
+  <script src="watch-app.js"></script>
+</body>
+</html>

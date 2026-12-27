@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ocean Liquid Glass · 海洋液态玻璃跨端设计系统展厅</title>
+  <link rel="stylesheet" href="design-system/tokens.css" />
+  <link rel="stylesheet" href="showcases/hub-style.css" />
+</head>
+<body data-theme="light" data-preset="crystal" data-tier="flagship">
+  <svg id="wearears-svg-defs" aria-hidden="true"><defs id="wearears-filter-defs"></defs></svg>
+
+  <!-- 全屏实时光学背景层：底图 + 物理气泡 + 棱镜/海洋体积光 -->
+  <div class="hub-bg-stage" aria-hidden="true">
+    <canvas class="bg-canvas" id="hub-bg-canvas"></canvas>
+  </div>
+
+  <div class="hub-shell" id="hub-scroll">
+    <!-- 顶栏：品牌标识与全局材质/外观/无障碍活体切换 -->
+    <header class="glass glass-pill hub-topbar" aria-label="展厅全局材质控制">
+      <div class="hub-brand">
+        <span class="hub-gem" aria-hidden="true"></span>
+        <div class="hub-brand-text">
+          <span class="hub-brand-name">Ocean Liquid Glass</span>
+          <span class="hub-brand-tag">液态玻璃跨端体系</span>
+        </div>
+      </div>
+
+      <div class="hub-controls">
+        <div class="lg-seg-well hub-preset-seg" style="--seg-count:4" role="radiogroup" aria-label="四材质切换">
+          <div class="lg-seg-lens" id="hub-preset-lens" aria-hidden="true"></div>
+          <button type="button" class="lg-seg-btn is-active" role="radio" aria-checked="true" data-preset="crystal">偏光</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="soundwave">声浪</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="deepsea">蔚蓝</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-preset="lens">透镜</button>
+        </div>
+
+        <div class="lg-seg-well hub-theme-seg" style="--seg-count:2" role="radiogroup" aria-label="浅海深海外观">
+          <div class="lg-seg-lens" id="hub-theme-lens" aria-hidden="true"></div>
+          <button type="button" class="lg-seg-btn is-active" role="radio" aria-checked="true" data-theme="light">浅海</button>
+          <button type="button" class="lg-seg-btn" role="radio" aria-checked="false" data-theme="dark">深海</button>
+        </div>
+
+        <div class="hub-toggles" role="group" aria-label="动态与透明选项">
+          <button type="button" class="hub-chip-btn" id="hub-btn-gyro" aria-pressed="false">模拟陀螺仪</button>
+          <button type="button" class="hub-chip-btn" id="hub-btn-motion" aria-pressed="false">减弱动态</button>
+          <button type="button" class="hub-chip-btn" id="hub-btn-alpha" aria-pressed="false">减少透明</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="hub-main">
+      <!-- 首屏核心区：极简标题 + 活体光学样片预览 -->
+      <section class="hub-hero" aria-labelledby="hub-title">
+        <div class="hub-hero-copy">
+          <div class="hub-eyebrow">
+            <span class="hub-status-dot" aria-hidden="true"></span>
+            <span>离线零外链 · 1:1实时光学折射 · 三端复用</span>
+          </div>
+          <h1 id="hub-title">物理光学驱动的液态玻璃参考体系</h1>
+          <p class="hub-lead">沉淀四材质、三外观与十五章量化规范，本地离线直开即用。</p>
+
+          <div class="hub-hero-actions">
+            <a class="hub-cta-primary" href="showcases/mobile-controller.html">
+              <span>打开旗舰手机主控</span>
+              <svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="glass glass-pill hub-cta-secondary" href="https://github.com/hdzw1155/ocean-liquid-glass/blob/main/docs/handbook.md" target="_blank" rel="noopener noreferrer">
+              <svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l4 4v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+              <span>阅读十五章规范手册</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 活体光学标本卡（棱镜入射锚点 + 声浪丝带 + 校准标靶） -->
+        <div class="glass glass-card hub-specimen" id="hub-prism-anchor" aria-label="当前材质活体光学标本">
+          <div class="hub-specimen-head">
+            <div class="hub-spec-title-wrap">
+              <span class="hub-spec-badge" id="hub-preset-name">偏光 · 晶体棱镜色散</span>
+              <div class="hub-ring-preview" aria-hidden="true">
+                <span class="hub-ring-outer"></span>
+                <span class="hub-ring-inner"></span>
+                <span class="hub-ring-core"></span>
+              </div>
+            </div>
+            <span class="hub-spec-mode tabular-nums" id="hub-filter-readout">SVG 1:1</span>
+          </div>
+
+          <div class="hub-specimen-stage">
+            <canvas class="hub-wave-canvas" id="hub-wave-canvas" aria-hidden="true"></canvas>
+            <div class="hub-specimen-meta">
+              <div class="hub-metric-pill">
+                <span class="hub-metric-k">折射引擎</span>
+                <strong class="hub-metric-v" id="hub-engine-mode">纯水晶</strong>
+              </div>
+              <div class="hub-metric-pill">
+                <span class="hub-metric-k">底层模糊</span>
+                <strong class="hub-metric-v tabular-nums" id="hub-blur-val">2.2px</strong>
+              </div>
+              <div class="hub-metric-pill">
+                <span class="hub-metric-k">光角追踪</span>
+                <strong class="hub-metric-v tabular-nums" id="hub-angle-val">135°</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-material-strip" role="group" aria-label="快捷切换四材质">
+            <button type="button" class="hub-mat-dot is-active" data-preset="crystal">
+              <span class="mat-swatch swatch-crystal" aria-hidden="true"></span>
+              <span>偏光</span>
+            </button>
+            <button type="button" class="hub-mat-dot" data-preset="soundwave">
+              <span class="mat-swatch swatch-wave" aria-hidden="true"></span>
+              <span>声浪</span>
+            </button>
+            <button type="button" class="hub-mat-dot" data-preset="deepsea">
+              <span class="mat-swatch swatch-sea" aria-hidden="true"></span>
+              <span>蔚蓝</span>
+            </button>
+            <button type="button" class="hub-mat-dot" data-preset="lens">
+              <span class="mat-swatch swatch-lens" aria-hidden="true"></span>
+              <span>透镜</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 三大实战参考页索引 -->
+      <section class="hub-section" aria-labelledby="hub-showcases-title">
+        <div class="hub-section-head">
+          <h2 id="hub-showcases-title">实战参考页</h2>
+          <span class="hub-section-sub">全部复用design-system共享引擎，支持本地直开</span>
+        </div>
+
+        <div class="hub-showcase-grid">
+          <a class="glass glass-card hub-nav-card" href="showcases/mobile-controller.html">
+            <div class="hub-card-top">
+              <span class="hub-card-icon" aria-hidden="true">
+                <svg class="svg-ic" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18h3"/></svg>
+              </span>
+              <span class="hub-card-tag">手机端主控</span>
+            </div>
+            <h3 class="hub-card-title">旗舰手机主控台</h3>
+            <p class="hub-card-desc">四材质与浅海/深海/下潜三外观、静态渐变潜深、0.00px零缝水滴滑块、EQ抽屉与七态切换。</p>
+            <div class="hub-card-chips">
+              <span>单屏零滚动</span>
+              <span>静态下潜</span>
+              <span>七态抽屉</span>
+            </div>
+            <span class="hub-card-enter">
+              <span>进入预览</span>
+              <svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+            </span>
+          </a>
+
+          <a class="glass glass-card hub-nav-card" href="showcases/watch-and-widget.html">
+            <div class="hub-card-top">
+              <span class="hub-card-icon" aria-hidden="true">
+                <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M9.5 5.8V3h5v2.8M9.5 18.2V21h5v-2.8"/><path d="M12 9v3l2 1.2"/></svg>
+              </span>
+              <span class="hub-card-tag">手表与微件</span>
+            </div>
+            <h3 class="hub-card-title">圆表与2×2微件</h3>
+            <p class="hub-card-desc">Wear OS圆表16%上下安全区、弦长宽度约束、赤道降噪胶囊、表冠流光联动与2×2防空圈微件。</p>
+            <div class="hub-card-chips">
+              <span>16%安全区</span>
+              <span>表冠高光</span>
+              <span>3点等待态</span>
+            </div>
+            <span class="hub-card-enter">
+              <span>进入预览</span>
+              <svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+            </span>
+          </a>
+
+          <a class="glass glass-card hub-nav-card" href="showcases/component-lab.html">
+            <div class="hub-card-top">
+              <span class="hub-card-icon" aria-hidden="true">
+                <svg class="svg-ic" viewBox="0 0 24 24"><circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/></svg>
+              </span>
+              <span class="hub-card-tag">交互实验室</span>
+            </div>
+            <h3 class="hub-card-title">组件与七态实验室</h3>
+            <p class="hub-card-desc">纯水晶与厚壁磨砂凸透镜折射对照环、零缝水滴实测、七态状态机、三档降级与200%大字窄屏压测。</p>
+            <div class="hub-card-chips">
+              <span>折射对照环</span>
+              <span>三档降级</span>
+              <span>320px压测</span>
+            </div>
+            <span class="hub-card-enter">
+              <span>进入实验室</span>
+              <svg class="svg-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 设计规范量化摘要卡片 -->
+      <section class="hub-section" aria-labelledby="hub-spec-title">
+        <div class="hub-section-head">
+          <h2 id="hub-spec-title">十五章核心量化基线</h2>
+          <span class="hub-section-sub">从光学折射到端侧功耗的可验收硬指标</span>
+        </div>
+
+        <div class="hub-spec-grid">
+          <article class="glass glass-tile hub-spec-card">
+            <span class="hub-spec-num tabular-nums">01 · 光学折射</span>
+            <h3>纯水晶与4mm凸透镜分轨</h3>
+            <p>SVG滤镜按实测像素1:1同步，RGB三通道Alpha恒为1。凸透镜用纯白微粒磨砂，浅海菲涅尔暗槽锁定0.014，杜绝发灰与脏点。</p>
+          </article>
+
+          <article class="glass glass-tile hub-spec-card">
+            <span class="hub-spec-num tabular-nums">02 · 几何秩序</span>
+            <h3>0.00px零缝与三层悬浮</h3>
+            <p>音量条严格止步于水滴左沿零像素缝隙，同屏视觉层级不超过3级，全触控热区不小于44×44px，静止胶囊禁常驻嵌套SVG滤镜。</p>
+          </article>
+
+          <article class="glass glass-tile hub-spec-card">
+            <span class="hub-spec-num tabular-nums">03 · 物理动效</span>
+            <h3>顶部消散与静态下潜</h3>
+            <p>气泡仅在顶部1.5%至7.5%执行两阶段表面张力消散；下潜模式采用z-index 0/1/2静态垂直渐变配合GPU位移，滚动零背景重绘。</p>
+          </article>
+
+          <article class="glass glass-tile hub-spec-card">
+            <span class="hub-spec-num tabular-nums">04 · 完备降级</span>
+            <h3>七态齐全与三档功耗</h3>
+            <p>覆盖稳态、加载、空白、未知“—”、离线重连、权限失败与防误触安全确认；按旗舰、常规与老机纯底三档优雅降级。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hub-footer">
+      <span>Ocean Liquid Glass · MITNC-1.1 · 系统原生字体栈 · 离线零外链</span>
+      <span class="hub-footer-sep" aria-hidden="true">·</span>
+      <a href="showcases/mobile-controller.html">旗舰手机</a>
+      <a href="showcases/watch-and-widget.html">圆表微件</a>
+      <a href="showcases/component-lab.html">交互实验室</a>
+    </footer>
+  </div>
+
+  <script src="design-system/backdrop.js"></script>
+  <script src="design-system/bubbles.js"></script>
+  <script src="design-system/optical-prism-light.js"></script>
+  <script src="design-system/soundwave.js"></script>
+  <script src="design-system/glass-engine.js"></script>
+  <script src="design-system/light-sensor.js"></script>
+  <script src="showcases/hub-app.js"></script>
+</body>
+</html>
