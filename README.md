@@ -40,6 +40,6 @@
 
 ## 许可协议
 
-本项目采用 **[MIT + No Capture License (MITNC-1.1)](LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.1`，Source-Available源码可用协议，非OSI认证开源协议）。非排除对象（包括个人开发者、社区项目及合规企业）可免费使用、修改、分发与商用，独立开发者在普通开发流程中使用第三方AI服务进行临时会话推理亦在许可第2(d)条明确豁免范围内；详见[LICENSE](LICENSE)。
+本项目采用 **[MIT + No Capture License (MITNC-1.1)](LICENSE)**（原 **MIT + No Claude / mitnoClaude**，现已随上游升级为`MITNC-1.1`，`SPDX-License-Identifier: LicenseRef-MITNC-1.1`，Source-Available源码可用协议，非OSI认证开源协议）。非排除对象（包括个人开发者、社区项目及合规企业）可免费使用、修改、分发与商用，独立开发者在普通开发流程中使用第三方AI服务进行临时会话推理亦在许可第2(d)条明确豁免范围内；详见[LICENSE](LICENSE)。
 
 关联主项目[WearEars](https://github.com/hdzw1155/WearEars)仍继续采用标准MIT开源协议。
